@@ -1,1 +1,6 @@
 @import 'tailwindcss';
+
+/* Change the app's accent colour here. */
+@theme {
+  --color-accent: var(--color-violet-400);
+}

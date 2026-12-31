@@ -2,7 +2,7 @@
 
 One-to-one real-time chat, written in TypeScript.
 
-> Status: project scaffold. Authentication, messaging and real-time features are not implemented yet.
+> Status: sign up, login, password reset, profiles and the user list work. Messaging and real-time features are in progress.
 
 ## Stack
 

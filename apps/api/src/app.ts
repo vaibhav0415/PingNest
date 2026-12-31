@@ -18,6 +18,9 @@ export interface AppDeps {
 export function createApp({ webOrigin, verifyToken, usersRepository }: AppDeps) {
   const app = express();
 
+  // The host terminates TLS in front of us; needed to rate limit by real client IP.
+  app.set('trust proxy', 1);
+
   app.use(helmet());
   app.use(cors({ origin: webOrigin }));
   app.use(express.json({ limit: '16kb' }));
