@@ -33,7 +33,10 @@ export function ChatWindow({
   const lastId = messages.at(-1)?.id;
 
   // Scroll down for new messages, but not when older ones are loaded.
-  useEffect(() => bottom.current?.scrollIntoView(), [lastId]);
+  // Braces matter: some browsers return a promise here, and React would treat it as a cleanup.
+  useEffect(() => {
+    bottom.current?.scrollIntoView();
+  }, [lastId]);
 
   const send = useMutation({
     mutationFn: (body: string) => api<Message>(path, { method: 'POST', body: { body } }),
