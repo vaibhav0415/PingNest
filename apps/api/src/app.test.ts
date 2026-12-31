@@ -79,6 +79,15 @@ describe('app', () => {
     expect(res.body.error.code).toBe('INVALID_INPUT');
   });
 
+  it('answers a malformed body with 400, not 500', async () => {
+    const res = await request(buildApp())
+      .put('/api/v1/me')
+      .set(as('u2'))
+      .set('Content-Type', 'application/json')
+      .send('{bad');
+    expect(res.status).toBe(400);
+  });
+
   it('lists everyone except the caller', async () => {
     const res = await request(buildApp()).get('/api/v1/users').set(as('u1'));
     expect(res.body).toEqual([]);

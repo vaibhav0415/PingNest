@@ -1,8 +1,12 @@
 import { SOCKET_EVENTS, type Message } from '@chat/shared';
 import type { Server as HttpServer } from 'node:http';
 import { Server } from 'socket.io';
+import { z } from 'zod';
 import type { VerifyToken } from '../middleware/auth';
 import { Presence } from './presence';
+
+const TYPING_MIN_INTERVAL_MS = 500;
+const typingSchema = z.object({ to: z.uuid() });
 
 export function createRealtime(
   httpServer: HttpServer,
@@ -27,6 +31,15 @@ export function createRealtime(
     void socket.join(userId);
     presence.add(userId, socket.id);
     broadcastPresence();
+
+    let lastTyping = 0;
+    socket.on(SOCKET_EVENTS.TYPING, (payload: unknown) => {
+      const parsed = typingSchema.safeParse(payload);
+      const now = Date.now();
+      if (!parsed.success || now - lastTyping < TYPING_MIN_INTERVAL_MS) return;
+      lastTyping = now;
+      socket.to(parsed.data.to).emit(SOCKET_EVENTS.TYPING, { from: userId });
+    });
 
     socket.on('disconnect', () => {
       presence.remove(userId, socket.id);

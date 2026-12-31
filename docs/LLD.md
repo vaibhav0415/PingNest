@@ -5,38 +5,37 @@
 ```
 apps/
   api/src/
-    config/        env loading and validation
-    constants/
-    db/            Drizzle schema, client, migrations
-    middleware/    auth, validation, errors, rate limit
+    config/         env loading and validation
+    db/             Drizzle schema and client
+    middleware/     auth, errors
     modules/
-      users/       routes, controller, service, repository
-      messages/    routes, controller, service, repository
-    realtime/      socket server, socket auth, presence
+      users/        routes, service, repository
+      messages/     routes, service, repository
+    realtime/       socket server, presence
     utils/
-    app.ts
-    server.ts
+    app.ts          Express app
+    http-server.ts  Express and Socket.IO on one server
+    server.ts       entry point
+  api/drizzle/      SQL migrations
   web/src/
-    app/           router, providers
+    app/            root component
     features/
-      auth/        components, hooks, api
-      chat/        components, hooks, api
-    components/    shared UI
+      auth/         forms, session hook
+      chat/         sidebar, conversation, realtime hook
+    components/     shared UI
     constants/
-    lib/           http client, supabase, socket
-    stores/
-    utils/
+    lib/            API client, Supabase, socket
 packages/
-  shared/src/      types, schemas, events, constants
+  shared/src/       types, schemas, events, limits
 docs/
 .github/workflows/ci.yml
 ```
 
 ## Layers (API)
 
-`route -> controller -> service -> repository -> database`
+`route -> service -> repository -> database`
 
-Controllers handle HTTP, services hold business rules, repositories hold queries.
+Routes handle HTTP and validation, services hold business rules, repositories hold queries.
 
 ## Data model
 
@@ -83,12 +82,14 @@ erDiagram
 
 Errors use one shape: `{ "error": { "code": "...", "message": "..." } }`.
 
-## Socket events (server to client)
+## Socket events
 
-| Event             | Payload         |
-| ----------------- | --------------- |
-| `message:new`     | Message         |
-| `presence:update` | Online user IDs |
+| Event             | Direction        | Payload                        |
+| ----------------- | ---------------- | ------------------------------ |
+| `message:new`     | server to client | Message, sent to both people   |
+| `presence:update` | server to client | Online user IDs                |
+| `typing`          | client to server | `{ to }`, throttled per socket |
+| `typing`          | server to client | `{ from }`                     |
 
 The token is sent in the handshake `auth` field. Presence maps each user ID to a set of socket IDs, so multiple tabs work.
 

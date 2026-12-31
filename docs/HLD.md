@@ -8,7 +8,8 @@ A one-to-one real-time chat application, rebuilt in TypeScript.
 
 - Sign up, log in, log out
 - User list and one-to-one conversations
-- Real-time message delivery and online status
+- Real-time message delivery, online status and typing indicator
+- Unread counts for the current session, people search, profile editing
 - Message history with pagination
 
 Out of scope for v1: group chat, file attachments, push notifications, read receipts.
@@ -53,8 +54,8 @@ flowchart LR
 
 ## Deployment
 
-- Web: static hosting (Netlify or Firebase Hosting).
-- API: a Docker container on a host that supports long-lived WebSocket connections. Provider to be chosen.
+- Web: Firebase Hosting.
+- API: a Docker container on Railway.
 - Database and auth: Supabase.
 
 ## Limitation

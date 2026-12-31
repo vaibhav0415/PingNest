@@ -1,6 +1,36 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
 
-/* Change the app's accent colour here. */
+/* "Ink on paper": change the palette here. */
 @theme {
-  --color-accent: var(--color-violet-400);
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --color-paper: #edeef2;
+  --color-card: #ffffff;
+  --color-ink: #16161f;
+  --color-muted: #63657a;
+  --color-line: #cfd1dc;
+  --color-accent: #2b34c9;
+  --color-accent-ink: #ffffff;
+  --color-mark: #ffe14d;
+  --color-live: #1f9d3a;
+  --color-danger: #c4213f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #111118;
+    --color-card: #1b1b25;
+    --color-ink: #ececf2;
+    --color-muted: #9698ae;
+    --color-line: #31323f;
+    --color-accent: #a9b0ff;
+    --color-accent-ink: #12132e;
+    --color-live: #4cd068;
+    --color-danger: #ff7b91;
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
 }

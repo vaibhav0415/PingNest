@@ -66,6 +66,21 @@ describe('realtime', () => {
     expect(leaked).toBe(false);
   });
 
+  it('relays typing with the verified sender ID, throttled', async () => {
+    const raviId = '00000000-0000-4000-8000-000000000002';
+    const [asha, ravi] = ['asha', raviId].map(connect) as [Socket, Socket];
+    await Promise.all([asha, ravi].map((client) => next(client, 'connect')));
+
+    const received: unknown[] = [];
+    ravi.on(SOCKET_EVENTS.TYPING, (event) => received.push(event));
+    for (let i = 0; i < 5; i++) {
+      asha.emit(SOCKET_EVENTS.TYPING, { to: raviId, from: 'someone-else' });
+    }
+    await new Promise((resolve) => setTimeout(resolve, 100));
+
+    expect(received).toEqual([{ from: 'asha' }]);
+  });
+
   it('announces who is online', async () => {
     const asha = connect('asha');
     expect(await next<string[]>(asha, SOCKET_EVENTS.PRESENCE_UPDATE)).toEqual(['asha']);

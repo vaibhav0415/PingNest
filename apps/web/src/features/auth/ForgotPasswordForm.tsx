@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Button, Card, ErrorText, Field } from '../../components/ui';
+import { Button, Card, ErrorText, Field, LinkButton } from '../../components/ui';
 import { supabase } from '../../lib/supabase';
 
 export function ForgotPasswordForm({ onBack }: { onBack: () => void }) {
@@ -31,13 +31,11 @@ export function ForgotPasswordForm({ onBack }: { onBack: () => void }) {
         />
         <ErrorText>{error}</ErrorText>
         {sent && (
-          <p className="text-sm text-accent">If an account exists, a reset link is on its way.</p>
+          <p className="text-sm text-muted">If an account exists, a reset link is on its way.</p>
         )}
         <Button disabled={busy}>Send reset link</Button>
       </form>
-      <button className="text-sm text-slate-400 underline" onClick={onBack}>
-        Back to log in
-      </button>
+      <LinkButton onClick={onBack}>Back to log in</LinkButton>
     </Card>
   );
 }

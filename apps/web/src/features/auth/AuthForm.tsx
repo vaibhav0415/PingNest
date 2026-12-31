@@ -1,13 +1,16 @@
 import { useState, type FormEvent } from 'react';
-import { Button, Card, ErrorText, Field } from '../../components/ui';
+import { Button, Card, ErrorText, Field, LinkButton } from '../../components/ui';
 import { supabase } from '../../lib/supabase';
 import { ForgotPasswordForm } from './ForgotPasswordForm';
+
+// Read once at load: Supabase reports a bad email link in the URL fragment.
+const linkError = new URLSearchParams(window.location.hash.slice(1)).get('error_description');
 
 export function AuthForm() {
   const [isSignup, setIsSignup] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [error, setError] = useState(linkError ?? '');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -48,17 +51,15 @@ export function AuthForm() {
           onChange={(e) => setPassword(e.target.value)}
         />
         <ErrorText>{error}</ErrorText>
-        {notice && <p className="text-sm text-accent">{notice}</p>}
+        {notice && <p className="text-sm text-muted">{notice}</p>}
         <Button disabled={busy}>{isSignup ? 'Sign up' : 'Log in'}</Button>
       </form>
-      {!isSignup && (
-        <button className="mr-4 text-sm text-slate-400 underline" onClick={() => setForgot(true)}>
-          Forgot password?
-        </button>
-      )}
-      <button className="text-sm text-slate-400 underline" onClick={() => setIsSignup(!isSignup)}>
-        {isSignup ? 'Already have an account? Log in' : 'New here? Sign up'}
-      </button>
+      <div className="flex flex-wrap gap-4">
+        <LinkButton onClick={() => setIsSignup(!isSignup)}>
+          {isSignup ? 'Already have an account? Log in' : 'New here? Sign up'}
+        </LinkButton>
+        {!isSignup && <LinkButton onClick={() => setForgot(true)}>Forgot password?</LinkButton>}
+      </div>
     </Card>
   );
 }

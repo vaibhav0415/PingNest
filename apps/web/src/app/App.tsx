@@ -17,8 +17,8 @@ export function App() {
   );
 
   function finishReset() {
-    window.history.replaceState(null, '', '/');
     setResetting(false);
+    window.history.replaceState(null, '', '/');
   }
 
   // Never show one account's cached data to the next.
@@ -27,6 +27,8 @@ export function App() {
   }, [session, queryClient]);
 
   if (session === undefined) return <Card title="Loading...">{null}</Card>;
+  // Logged out on a reset link means it expired or was already used.
+  if (session === null && resetting) finishReset();
   if (!session) return <AuthForm />;
   return resetting ? <NewPasswordForm onDone={finishReset} /> : <SignedIn />;
 }
