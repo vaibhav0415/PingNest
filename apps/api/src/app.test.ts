@@ -2,6 +2,7 @@ import type { Profile } from '@chat/shared';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 import { createApp } from './app';
+import type { MessagesRepository } from './modules/messages/messages.repository';
 import type { UsersRepository } from './modules/users/users.repository';
 
 function createFakeRepository(seed: Profile[] = []): UsersRepository {
@@ -29,6 +30,8 @@ const buildApp = () =>
       return token;
     },
     usersRepository: createFakeRepository([asha]),
+    messagesRepository: {} as MessagesRepository,
+    publishMessage: () => {},
   });
 
 const as = (userId: string) => ({ Authorization: `Bearer ${userId}` });
@@ -68,6 +71,12 @@ describe('app', () => {
       .set(as('u2'))
       .send({ username: 'a b', fullName: 'Ravi' });
     expect(invalid.status).toBe(400);
+  });
+
+  it('validates message requests', async () => {
+    const res = await request(buildApp()).get('/api/v1/users/not-a-uuid/messages').set(as('u1'));
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('INVALID_INPUT');
   });
 
   it('lists everyone except the caller', async () => {

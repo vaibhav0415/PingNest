@@ -2,11 +2,13 @@
 
 One-to-one real-time chat, written in TypeScript.
 
-> Status: sign up, login, password reset, profiles and the user list work. Messaging and real-time features are in progress.
+> Live: https://pingnest-66dcb.web.app
+
+Sign up, password reset, profiles, one-to-one real-time messaging, message history and online status.
 
 ## Stack
 
-React, Vite, Tailwind CSS, Express, Socket.IO (planned), Supabase (planned), Drizzle (planned).
+React, Vite, Tailwind CSS, Express, Socket.IO, Supabase, Drizzle.
 
 ## Structure
 

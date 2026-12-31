@@ -95,7 +95,7 @@ The token is sent in the handshake `auth` field. Presence maps each user ID to a
 ## Web state
 
 - Server data: TanStack Query
-- UI state (selected user, online users): Zustand
+- UI state (selected user, online users): React state
 
 ## Testing and CI
 
